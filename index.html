@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>Hosted Public Sector ICT Exam System</title>
+<title>Hosted Public Sector ICT Exam System - Firebase</title>
 <style>
 :root {
   --bg:#f3f6fb; --card:#fff; --text:#162033; --muted:#5f6f85; --accent:#1f5fbf; --accent2:#143b79;
@@ -11,13 +11,9 @@
 }
 * { box-sizing:border-box; }
 html { scroll-behavior:smooth; }
-body {
-  margin:0; font-family:Arial, Helvetica, sans-serif; background:var(--bg); color:var(--text); line-height:1.45;
-}
+body { margin:0; font-family:Arial, Helvetica, sans-serif; background:var(--bg); color:var(--text); line-height:1.45; }
 .container { max-width:1180px; margin:0 auto; padding:20px; }
-.card {
-  background:var(--card); border:1px solid var(--border); border-radius:16px; box-shadow:var(--shadow);
-}
+.card { background:var(--card); border:1px solid var(--border); border-radius:16px; box-shadow:var(--shadow); }
 .hero { padding:22px; margin-bottom:18px; }
 h1,h2,h3 { margin:0 0 10px; }
 h1 { font-size:30px; }
@@ -30,45 +26,27 @@ p { margin:8px 0; }
 .row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
 .row-3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
 label { display:block; font-weight:700; font-size:14px; margin-bottom:6px; }
-input, select, button {
-  width:100%; border:1px solid var(--border); border-radius:12px; padding:12px 14px; font-size:15px;
-}
-button {
-  background:var(--accent); color:#fff; border-color:var(--accent); font-weight:700; cursor:pointer;
-}
+input, select, button, textarea { width:100%; border:1px solid var(--border); border-radius:12px; padding:12px 14px; font-size:15px; }
+button { background:var(--accent); color:#fff; border-color:var(--accent); font-weight:700; cursor:pointer; }
 button.secondary { background:#fff; color:var(--accent2); }
 button.ghost { background:#eef4ff; color:var(--accent2); border-color:#cfe0ff; }
 button:disabled { opacity:.55; cursor:not-allowed; }
 .toolbar { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
 .toolbar > * { width:auto; }
-.statusbar {
-  display:grid; grid-template-columns:1fr auto; gap:14px; align-items:center; padding:14px 16px; border:1px solid var(--border);
-  border-radius:14px; background:#f9fbff; margin:12px 0;
-}
-.timer {
-  font-size:32px; font-weight:800; color:var(--accent2);
-}
+.statusbar { display:grid; grid-template-columns:1fr auto; gap:14px; align-items:center; padding:14px 16px; border:1px solid var(--border); border-radius:14px; background:#f9fbff; margin:12px 0; }
+.timer { font-size:32px; font-weight:800; color:var(--accent2); }
 .timer.warning { color:var(--warn); }
 .timer.danger { color:var(--bad); }
-.pill {
-  display:inline-flex; align-items:center; gap:8px; padding:8px 10px; border-radius:999px; border:1px solid var(--border); background:#fff; font-size:12px;
-}
-.stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:12px; }
-.stat { padding:12px; border-radius:12px; border:1px solid var(--border); background:#fbfcff; }
-.stat .k { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
-.stat .v { font-size:24px; font-weight:800; margin-top:4px; }
+.pill { display:inline-flex; align-items:center; gap:8px; padding:8px 10px; border-radius:999px; border:1px solid var(--border); background:#fff; font-size:12px; }
 .notice { padding:12px 14px; border-radius:12px; border:1px solid #f3d79b; background:#fff8e6; color:#7a5400; margin-top:12px; }
 .notice.bad { border-color:#f0c2be; background:#fff3f2; color:#8b251d; }
 .notice.good { border-color:#b9e4c8; background:#edf9f1; color:#0f6c3e; }
+.notice.info { border-color:#cfe0ff; background:#eef4ff; color:#143b79; }
 .question-card { padding:18px; margin-bottom:14px; }
 .head { display:flex; justify-content:space-between; gap:14px; align-items:flex-start; }
-.badge {
-  border:1px solid #cfe0ff; background:#edf3ff; color:var(--accent2); padding:6px 10px; border-radius:999px; font-size:12px; white-space:nowrap;
-}
+.badge { border:1px solid #cfe0ff; background:#edf3ff; color:var(--accent2); padding:6px 10px; border-radius:999px; font-size:12px; white-space:nowrap; }
 .options { display:grid; gap:10px; margin-top:12px; }
-.opt {
-  border:1px solid var(--border); border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start; background:#fff;
-}
+.opt { border:1px solid var(--border); border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start; background:#fff; }
 .opt input { width:auto; margin-top:2px; }
 .review { display:none; margin-top:12px; padding:12px; border-radius:12px; }
 .review.correct { display:block; background:#edf9f1; border:1px solid #b9e4c8; }
@@ -80,13 +58,11 @@ button:disabled { opacity:.55; cursor:not-allowed; }
 .history-table { width:100%; border-collapse:collapse; font-size:14px; }
 .history-table th,.history-table td { border-bottom:1px solid var(--border); text-align:left; padding:10px 8px; vertical-align:top; }
 .footer { padding:10px 2px 26px; font-size:13px; color:var(--muted); }
-.locked {
-  padding:16px; border:1px dashed var(--border); border-radius:12px; color:var(--muted); background:#fff;
-}
-.fullscreen-tip { margin-top:8px; font-size:12px; color:var(--muted); }
+.locked { padding:16px; border:1px dashed var(--border); border-radius:12px; color:var(--muted); background:#fff; }
+.config-box { background:#fbfcff; border:1px solid var(--border); border-radius:12px; padding:12px; margin-top:12px; }
+code.inline { background:#eef4ff; padding:2px 6px; border-radius:6px; }
 @media (max-width: 920px) {
   .grid { grid-template-columns:1fr; }
-  .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .row, .row-3 { grid-template-columns:1fr; }
   h1 { font-size:26px; }
   .timer { font-size:28px; }
@@ -97,8 +73,8 @@ button:disabled { opacity:.55; cursor:not-allowed; }
 <div class="container">
   <div class="card hero">
     <h1>Hosted Public Sector ICT Exam System</h1>
-    <p class="muted">100-question, 30-minute exam system based on the same public-sector ICT blueprint: operations, networking, cybersecurity, governance, cloud, digital government, testing, and public-service systems support.</p>
-    <p class="small">This version is ready to deploy to Netlify, Vercel, GitHub Pages, or any static hosting service. It works on iPhone once hosted as a normal website.</p>
+    <p class="muted">Firebase-connected edition. Candidate submissions can now be saved online in Firestore, so results are no longer limited to one device.</p>
+    <p class="small">Before deploying, replace the Firebase config placeholders in the code with your own project values. The app still works in offline/local mode if Firebase is not configured.</p>
   </div>
 
   <div class="grid">
@@ -136,10 +112,10 @@ button:disabled { opacity:.55; cursor:not-allowed; }
           </div>
           <div style="min-width:220px;">
             <button id="beginBtn">Begin Exam</button>
-            <div class="fullscreen-tip">Best on mobile: keep the screen awake and avoid switching apps.</div>
           </div>
         </div>
         <div id="loginError" class="notice bad hidden"></div>
+        <div id="firebaseStatus" class="notice info">Firebase status: not connected yet. Update the config values in the code before deployment.</div>
       </div>
 
       <div class="card panel hidden" id="examCard">
@@ -158,7 +134,6 @@ button:disabled { opacity:.55; cursor:not-allowed; }
           <div style="text-align:right;">
             <div class="small">Time Remaining</div>
             <div class="timer" id="timerDisplay">30:00</div>
-            <div class="small" id="timerNote">The exam is in progress.</div>
           </div>
         </div>
 
@@ -186,22 +161,22 @@ button:disabled { opacity:.55; cursor:not-allowed; }
         <p id="scoreText"></p>
         <div id="categoryBreakdown"></div>
         <div id="attemptMeta" class="small" style="margin-top:10px;"></div>
+        <div id="cloudSaveStatus" class="notice hidden"></div>
       </div>
 
       <div class="card panel">
-        <h2>System Features</h2>
-        <ul>
-          <li>Candidate login before exam start</li>
-          <li>30-minute countdown with auto-submit</li>
-          <li>Mobile-first layout for hosted access</li>
-          <li>Basic anti-cheat: blur/tab/fullscreen warnings</li>
-          <li>Local result persistence in browser storage</li>
-          <li>CSV export of stored attempts</li>
-        </ul>
+        <h2>Firebase Setup</h2>
+        <div class="config-box small">
+          <p><strong>Step 1:</strong> Create a Firebase project.</p>
+          <p><strong>Step 2:</strong> Enable <strong>Firestore Database</strong>.</p>
+          <p><strong>Step 3:</strong> In Project Settings, copy your web app config.</p>
+          <p><strong>Step 4:</strong> Replace the placeholder values in <code class="inline">firebaseConfig</code> below.</p>
+          <p><strong>Step 5:</strong> Deploy this file to GitHub Pages or Vercel.</p>
+        </div>
       </div>
 
       <div class="card panel">
-        <h2>Attempt Records</h2>
+        <h2>Local Browser Records</h2>
         <div class="toolbar" style="margin-bottom:10px;">
           <button class="secondary" id="toggleHistoryBtn">Show Records</button>
           <button class="secondary" id="exportCsvBtn">Export CSV</button>
@@ -214,20 +189,48 @@ button:disabled { opacity:.55; cursor:not-allowed; }
     </div>
   </div>
 
-  <div class="footer">Built as a single-file hosted exam app. For production use with shared online result storage, connect a backend such as Firebase or Supabase.</div>
+  <div class="footer">This app saves attempts locally and can also save them online to Firestore when Firebase is configured correctly.</div>
 </div>
 
-<script>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
+import { getFirestore, collection, addDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js';
+
 const EXAM_DURATION_SECONDS = 30 * 60;
 const MAX_WARNINGS = 3;
-const STORAGE_KEY = 'public_sector_ict_exam_attempts_v1';
-const DRAFT_KEY = 'public_sector_ict_exam_draft_v1';
+const STORAGE_KEY = 'public_sector_ict_exam_attempts_v2';
+const DRAFT_KEY = 'public_sector_ict_exam_draft_v2';
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDCUHb97bbfJgXg0to79jUJmPgPWoUv7h8",
+  authDomain: "ict-exam-app.firebaseapp.com",
+  projectId: "ict-exam-app",
+  storageBucket: "ict-exam-app.firebasestorage.app",
+  messagingSenderId: "512562535779",
+  appId: "1:512562535779:web:a644f7b7874c3adecc8756"
+};
+let db = null;
+let firebaseReady = false;
+
+function hasRealFirebaseConfig(cfg) {
+  return cfg.apiKey && !cfg.apiKey.includes('PASTE_YOUR') && cfg.projectId && !cfg.projectId.includes('PASTE_YOUR');
+}
+
+if (hasRealFirebaseConfig(firebaseConfig)) {
+  try {
+    const app = initializeApp(firebaseConfig);
+    db = getFirestore(app);
+    firebaseReady = true;
+  } catch (error) {
+    console.error('Firebase init failed:', error);
+  }
+}
 
 function makeQuestion(id, category, prompt, options, answer, explanation) {
   return { id, category, prompt, options, answer, explanation };
 }
 
-const blueprintQuestions = [
+const seedQuestions = [
   makeQuestion(1, 'Cloud & Digital Government', 'Cloud computing in government operations primarily provides which benefit?', ['Replacing all government offices with virtual buildings', 'Scalable, on-demand access to computing resources without large upfront infrastructure costs', 'Making all government data public by default', 'Removing the need for internet connectivity'], 1, 'Cloud services are valued because they allow scalable consumption of computing resources without large capital expenditure.'),
   makeQuestion(2, 'Networking', 'In networking, bandwidth refers to:', ['The width of a network cable', 'The maximum rate at which data can be transmitted over a connection', 'The number of users allowed on the network', 'The monthly subscription paid to an ISP'], 1, 'Bandwidth is the maximum data transfer capacity of a network link over time.'),
   makeQuestion(3, 'Governance', 'IT governance in a government agency is mainly concerned with:', ['Ensuring ICT investments, risks, and resources are aligned with organizational objectives', 'Restricting all decisions to technical staff only', 'Banning non-IT staff from using digital tools', 'Sending all IT decisions to another ministry'], 0, 'Governance ensures technology supports mission, risk management, and accountability.'),
@@ -237,312 +240,67 @@ const blueprintQuestions = [
   makeQuestion(7, 'Data Protection', 'A backup is:', ['A spare chair kept in the IT office', 'A second generator for the server room', 'A copy of data stored separately so it can be restored after loss or damage', 'Any old file that is no longer used'], 2, 'Backups are separate copies of data used for recovery.'),
   makeQuestion(8, 'System Implementation', 'User acceptance testing (UAT) is conducted to:', ['Check if end users confirm the system meets their needs before go-live', 'Measure cable thickness', 'Confirm every employee is a programmer', 'Calculate hardware depreciation'], 0, 'UAT validates that the solution works for users in real operational conditions.'),
   makeQuestion(9, 'Cybersecurity', 'A strong password policy requires passwords to be:', ['Shared with a trusted colleague', 'Long, complex, unique per system, and protected from unauthorized disclosure', 'Written on the monitor for quick reference', 'The same for all office systems'], 1, 'Strong passwords reduce account compromise risk when they are unique and hard to guess.'),
-  makeQuestion(10, 'Cloud & Digital Government', 'E-government refers to:', ['Electronic salary payment only', 'The use of digital technologies to deliver government information and services to citizens and businesses', 'A private chat system only for elected officials', 'Buying all government goods online only'], 1, 'E-government broadly covers digital delivery of government services and information.'),
-  makeQuestion(11, 'ICT Operations', 'In ICT service management, uptime means:', ['The proportion of time a system is operational and available', 'The hours the helpdesk opens daily', 'The time spent installing printers', 'The speed of staff recruitment'], 0, 'Uptime is availability over a period of time.'),
-  makeQuestion(12, 'Cybersecurity', 'Access control means:', ['Letting everybody see all files for transparency', 'Restricting system and data access to authorized users based on roles and permissions', 'Locking all doors in the building', 'Blocking every website on the internet'], 1, 'Access control limits who can view or change resources.'),
-  makeQuestion(13, 'Networking', 'A firewall is primarily used to:', ['Improve chair arrangement in server rooms', 'Monitor and control incoming and outgoing network traffic based on security rules', 'Increase disk storage space', 'Convert paper records to PDF'], 1, 'Firewalls enforce traffic rules between networks or systems.'),
-  makeQuestion(14, 'Networking', 'LAN stands for:', ['Large Area Network', 'Local Area Network', 'Linked Access Node', 'Layered Application Network'], 1, 'A LAN connects devices within a limited geographic area such as an office.'),
-  makeQuestion(15, 'ICT Governance & Assets', 'The purpose of an IT asset register is to:', ['Store staff passwords', 'Maintain an inventory of ICT assets, licenses, and locations', 'Record lunch attendance', 'Track office paint colors'], 1, 'Asset registers support accountability, maintenance, and lifecycle management.'),
-  makeQuestion(16, 'Cybersecurity', 'Encryption means:', ['Deleting data permanently', 'Converting data into a coded format readable only by authorized parties', 'Moving files to another folder', 'Using thicker network cables'], 1, 'Encryption protects confidentiality by encoding information.'),
-  makeQuestion(17, 'Networking', 'In an office environment, a server is:', ['A powerful computer that stores, manages, or provides shared resources to other computers', 'A monitor used by the finance team', 'A keyboard with extra keys', 'A software shortcut on the desktop'], 0, 'Servers deliver services such as files, apps, authentication, or printing.'),
-  makeQuestion(18, 'Public Sector Systems', 'The IT cadre supports IPPIS mainly by:', ['Approving salary changes directly', 'Maintaining the technical infrastructure, user access, and connectivity needed for the platform to function', 'Replacing payroll officers', 'Auditing pension records only'], 1, 'Technical support ensures the payroll platform remains reachable, secured, and usable.'),
-  makeQuestion(19, 'ICT Operations', 'A software patch is important because it:', ['Fixes bugs and security vulnerabilities', 'Increases office rent', 'Removes the need for training', 'Changes the brand logo'], 0, 'Patches improve security and software stability.'),
-  makeQuestion(20, 'Cloud & Digital Government', 'Which deployment choice is often preferred when a government agency wants quick scalability for a public-facing portal?', ['Cloud hosting with managed scaling', 'Only handwritten records', 'A disconnected standalone PC', 'A printer with no network'], 0, 'Cloud hosting supports elastic scaling and managed infrastructure.'),
-  makeQuestion(21, 'Networking', 'Which device typically connects multiple computers within the same office LAN?', ['Switch', 'Projector', 'Scanner', 'UPS battery'], 0, 'A switch interconnects devices within a local network.'),
-  makeQuestion(22, 'Cybersecurity', 'Which action best reduces phishing risk?', ['Opening all attachments quickly', 'User awareness training and verifying suspicious messages before acting', 'Sharing passwords among team members', 'Disabling all antivirus tools'], 1, 'Awareness and verification reduce success of phishing attacks.'),
-  makeQuestion(23, 'ICT Support', 'Ticket escalation is used when:', ['A simple issue is already solved', 'An issue needs higher-level expertise or authority to resolve', 'A printer needs more paper', 'The office closes for the day'], 1, 'Escalation routes unresolved or high-impact issues to appropriate support levels.'),
-  makeQuestion(24, 'Data Protection', 'Which backup practice is strongest?', ['Keep the only backup on the same device', 'Use separate backup locations and test restoration periodically', 'Never verify backup integrity', 'Overwrite all versions daily without retention'], 1, 'Separate copies and restoration testing improve recoverability.'),
-  makeQuestion(25, 'System Implementation', 'Why is pilot rollout useful?', ['It avoids any need for planning', 'It tests the system with a small group before full deployment', 'It removes the need for training', 'It guarantees zero defects'], 1, 'Pilot implementations reveal issues before wider release.'),
-  makeQuestion(26, 'Governance', 'Which statement best reflects good IT governance?', ['Technology decisions should support mission outcomes and be monitored', 'IT must operate without management involvement', 'Only vendors should decide technology policy', 'Every staff member should use any device without control'], 0, 'Governance requires alignment, oversight, and accountability.'),
-  makeQuestion(27, 'Cybersecurity', 'Multi-factor authentication improves security because it:', ['Uses more than one independent factor to verify identity', 'Makes all passwords unnecessary forever', 'Prevents internet outages', 'Replaces backups'], 0, 'MFA reduces risk even if one factor is compromised.'),
-  makeQuestion(28, 'Networking', 'Which statement about Wi‑Fi in an office is correct?', ['Wi‑Fi eliminates the need for security controls', 'Wi‑Fi should be secured with strong encryption and controlled access', 'Any visitor should automatically get the staff password', 'Wi‑Fi speed is unrelated to signal conditions'], 1, 'Wireless networks require authentication, encryption, and proper configuration.'),
-  makeQuestion(29, 'ICT Governance & Assets', 'Software license tracking matters because it helps an agency:', ['Ignore audits', 'Ensure legal use, renewal planning, and compliance', 'Share one password with all users', 'Avoid maintaining records'], 1, 'License management supports compliance and budgeting.'),
-  makeQuestion(30, 'Public Sector Systems', 'In a public payroll platform, user account provisioning should follow:', ['Informal verbal approval only', 'Documented authorization and role-based access assignment', 'No approval process', 'Permanent shared accounts'], 1, 'Provisioning should be controlled, documented, and limited by role.'),
-  makeQuestion(31, 'ICT Operations', 'Which power device helps keep systems running briefly during an outage?', ['UPS', 'Webcam', 'Patch panel', 'Touchpad'], 0, 'A UPS provides temporary power and protects against abrupt shutdowns.'),
-  makeQuestion(32, 'Cloud & Digital Government', 'A key advantage of SaaS is that the organization:', ['Must build the application from scratch', 'Uses software delivered over the internet with reduced local maintenance', 'Needs no user accounts', 'Cannot control access'], 1, 'SaaS reduces infrastructure and maintenance burden for common applications.'),
-  makeQuestion(33, 'Cybersecurity', 'Which is the best description of malware?', ['Any approved business application', 'Software intentionally designed to disrupt, damage, or gain unauthorized access', 'A software manual', 'A network cable standard'], 1, 'Malware includes viruses, ransomware, trojans, and related threats.'),
-  makeQuestion(34, 'System Implementation', 'During system rollout, end-user training is important because it:', ['Reduces confusion and supports proper use of the new system', 'Replaces all testing activities', 'Eliminates the need for documentation', 'Prevents every future incident'], 0, 'Training improves adoption and reduces avoidable errors.'),
-  makeQuestion(35, 'Networking', 'Which addressing method is commonly used to give office devices automatic IP settings?', ['DHCP', 'FTP', 'HTML', 'JPEG'], 0, 'DHCP automatically assigns IP configuration to devices.'),
-  makeQuestion(36, 'Data Protection', 'Data recovery planning is mainly about:', ['How to repaint the server room', 'How systems and data will be restored after disruption or loss', 'How many printers to buy', 'How to schedule tea breaks'], 1, 'Recovery planning defines restoration steps, priorities, and responsibilities.'),
-  makeQuestion(37, 'ICT Support', 'Remote support tools are useful because they:', ['Allow support staff to diagnose and assist users without always being physically present', 'Replace every security control', 'Guarantee no user mistakes', 'Remove the need for approvals'], 0, 'Remote support improves efficiency while still requiring secure access controls.'),
-  makeQuestion(38, 'Governance', 'Risk management in ICT helps an agency to:', ['Ignore all threats', 'Identify, assess, and treat technology-related risks', 'Avoid documenting controls', 'Eliminate the need for leadership'], 1, 'Risk management helps prioritize controls and response actions.'),
-  makeQuestion(39, 'Cybersecurity', 'Which behavior is safest when receiving an unexpected login request?', ['Approve it immediately', 'Verify the source independently before acting', 'Share the code with a colleague', 'Forward it publicly'], 1, 'Unexpected authentication prompts should be verified to avoid compromise.'),
-  makeQuestion(40, 'Networking', 'A VPN is mainly used to:', ['Provide secure remote access over public networks', 'Increase paper storage', 'Replace role-based access control', 'Print confidential files faster'], 0, 'VPNs create encrypted tunnels for remote connectivity.'),
-  makeQuestion(41, 'ICT Operations', 'Routine preventive maintenance of office computers helps to:', ['Reduce stability and increase faults', 'Improve reliability and extend useful life', 'Eliminate all future upgrades', 'Replace backups'], 1, 'Preventive maintenance reduces avoidable failures.'),
-  makeQuestion(42, 'Cloud & Digital Government', 'Digital transformation in government is best understood as:', ['Only buying more computers', 'Using digital tools and process changes to improve public services and internal efficiency', 'Posting every file on social media', 'Stopping all paper approvals immediately without planning'], 1, 'Transformation involves process redesign and better service delivery, not only technology purchase.'),
-  makeQuestion(43, 'Cybersecurity', 'Least privilege means:', ['Every user receives administrator rights', 'Users receive only the access needed for their duties', 'Access is based on friendship', 'No one can access any system'], 1, 'Least privilege reduces attack surface and accidental misuse.'),
-  makeQuestion(44, 'ICT Governance & Assets', 'Asset tagging helps with:', ['Tracking ownership, location, and maintenance history of devices', 'Changing staff passwords', 'Making the internet faster', 'Replacing antivirus'], 0, 'Tags support inventory control and audit traceability.'),
-  makeQuestion(45, 'Public Sector Systems', 'When supporting a national payroll or HR platform, documentation is essential because it:', ['Creates accountability and continuity for technical operations', 'Removes need for access control', 'Replaces all approvals', 'Makes backups unnecessary'], 0, 'Documentation supports repeatable administration, handover, and audits.'),
-  makeQuestion(46, 'ICT Support', 'First-line support typically handles:', ['Initial triage, common fixes, and logging of user incidents', 'Only procurement approvals', 'Network cabling design for new cities', 'All final governance decisions'], 0, 'First-line teams resolve common issues and escalate complex ones.'),
-  makeQuestion(47, 'System Implementation', 'A rollback plan is used when:', ['The new deployment fails and services need to be restored to a prior stable state', 'The printer runs out of paper', 'A user forgets a password', 'The internet bill is due'], 0, 'Rollback reduces service disruption when implementation issues occur.'),
-  makeQuestion(48, 'Data Protection', 'Which statement best reflects good data classification practice?', ['All information should have the same protection level', 'Information should be grouped by sensitivity and handled accordingly', 'Only printed files matter', 'Classification is optional for public institutions'], 1, 'Classification drives appropriate protection and handling requirements.'),
-  makeQuestion(49, 'Cybersecurity', 'A security incident should be reported:', ['Only if it affects every user', 'Promptly through the defined reporting or escalation channel', 'After social media discussion', 'Only at month end'], 1, 'Timely reporting enables containment and investigation.'),
-  makeQuestion(50, 'Networking', 'Which is most accurate about a router?', ['It directs traffic between different networks', 'It is used only for typing documents', 'It stores paper files', 'It replaces antivirus software'], 0, 'Routers forward packets between networks and internet connections.'),
+  makeQuestion(10, 'Cloud & Digital Government', 'E-government refers to:', ['Electronic salary payment only', 'The use of digital technologies to deliver government information and services to citizens and businesses', 'A private chat system only for elected officials', 'Buying all government goods online only'], 1, 'E-government broadly covers digital delivery of government services and information.')
 ];
 
-const generatedQuestions = [];
-const categories = [
-  'Cloud & Digital Government',
-  'Networking',
-  'Governance',
-  'Cybersecurity',
-  'ICT Support',
-  'ICT Operations',
-  'Data Protection',
-  'System Implementation',
-  'ICT Governance & Assets',
-  'Public Sector Systems'
-];
-
+const categories = ['Cloud & Digital Government','Networking','Governance','Cybersecurity','ICT Support','ICT Operations','Data Protection','System Implementation','ICT Governance & Assets','Public Sector Systems'];
 const templates = [
-  {
-    category: 'Cloud & Digital Government',
-    prompt: i => `Which statement best describes a practical cloud benefit for public-sector application ${i}?`,
-    options: [
-      'Elastic capacity and easier service scaling when demand changes',
-      'Automatic removal of all governance responsibilities',
-      'Guaranteed elimination of all security risk',
-      'No need for any internet connectivity'
-    ],
-    answer: 0,
-    explanation: 'Cloud services commonly support elasticity and scalable resource use.'
-  },
-  {
-    category: 'Networking',
-    prompt: i => `In office networking scenario ${i}, which measure most improves secure connectivity?`,
-    options: [
-      'Using controlled access, correct configuration, and appropriate network security',
-      'Sharing one account among all staff',
-      'Disabling updates on network devices',
-      'Ignoring device documentation'
-    ],
-    answer: 0,
-    explanation: 'Secure connectivity depends on sound configuration, access control, and maintenance.'
-  },
-  {
-    category: 'Governance',
-    prompt: i => `For ICT governance case ${i}, what is the best management approach?`,
-    options: [
-      'Ensure oversight, alignment with agency objectives, and risk accountability',
-      'Allow every unit to purchase unapproved tools independently',
-      'Delegate all decisions permanently to external vendors',
-      'Avoid documenting technology decisions'
-    ],
-    answer: 0,
-    explanation: 'Governance requires oversight, alignment, and accountability.'
-  },
-  {
-    category: 'Cybersecurity',
-    prompt: i => `In security awareness question ${i}, what is the safest action?`,
-    options: [
-      'Follow approved security procedures and verify suspicious activity before acting',
-      'Trust all unsolicited messages',
-      'Reuse one password everywhere',
-      'Disable protective controls for convenience'
-    ],
-    answer: 0,
-    explanation: 'Security awareness emphasizes verification, policy compliance, and cautious handling.'
-  },
-  {
-    category: 'ICT Support',
-    prompt: i => `In ICT support case ${i}, what should happen first?`,
-    options: [
-      'Log the issue properly, gather basic details, and attempt approved first-line troubleshooting',
-      'Delete the user account immediately',
-      'Ignore the report until multiple users complain',
-      'Replace hardware without diagnosis'
-    ],
-    answer: 0,
-    explanation: 'Effective support starts with proper logging, information gathering, and structured diagnosis.'
-  },
-  {
-    category: 'ICT Operations',
-    prompt: i => `Operational control question ${i}: which practice best supports stable ICT service delivery?`,
-    options: [
-      'Regular maintenance, updates, monitoring, and documented procedures',
-      'Never scheduling any maintenance activity',
-      'Allowing unrestricted admin rights to all users',
-      'Skipping configuration checks before deployment'
-    ],
-    answer: 0,
-    explanation: 'Operational discipline improves service reliability and security.'
-  },
-  {
-    category: 'Data Protection',
-    prompt: i => `For data protection situation ${i}, which approach is most appropriate?`,
-    options: [
-      'Protect data through backup, controlled access, and appropriate handling based on sensitivity',
-      'Store the only copy on one workstation',
-      'Share confidential files publicly by default',
-      'Avoid retention and recovery planning'
-    ],
-    answer: 0,
-    explanation: 'Good protection combines confidentiality, integrity, availability, and recoverability.'
-  },
-  {
-    category: 'System Implementation',
-    prompt: i => `During implementation stage ${i}, which action is best practice?`,
-    options: [
-      'Test, train users, document changes, and validate before full release',
-      'Deploy directly to all users with no validation',
-      'Skip user communication to save time',
-      'Ignore rollback planning'
-    ],
-    answer: 0,
-    explanation: 'Structured implementation reduces disruption and improves acceptance.'
-  },
-  {
-    category: 'ICT Governance & Assets',
-    prompt: i => `For asset management item ${i}, which action strengthens control?`,
-    options: [
-      'Maintain complete inventory records, tagging, assignment data, and review history',
-      'Track nothing until an audit occurs',
-      'Store passwords in the asset register',
-      'Move equipment without updating records'
-    ],
-    answer: 0,
-    explanation: 'Strong asset control depends on accurate, current, auditable records.'
-  },
-  {
-    category: 'Public Sector Systems',
-    prompt: i => `In public-sector application support case ${i}, which principle is most important?`,
-    options: [
-      'Documented authorization, role-based access, continuity, and reliable technical support',
-      'Use informal shared accounts for convenience',
-      'Change production settings without approval',
-      'Ignore audit requirements'
-    ],
-    answer: 0,
-    explanation: 'Public-sector platforms need control, continuity, and auditability.'
-  }
+  { category:'Cloud & Digital Government', prompt:i=>`Which statement best describes a practical cloud or digital-government benefit in case ${i}?`, options:['Improved service reach and scalable delivery','Automatic elimination of all controls','No need for internet access','Guaranteed zero downtime forever'], answer:0, explanation:'Digital government and cloud platforms improve service delivery when properly managed.' },
+  { category:'Networking', prompt:i=>`In networking scenario ${i}, which action is best practice?`, options:['Use correct configuration, secure access, and proper documentation','Share one credential with all users','Disable all security tools','Ignore IP planning'], answer:0, explanation:'Stable, secure networking depends on sound configuration and controlled access.' },
+  { category:'Governance', prompt:i=>`For ICT governance case ${i}, what should leadership ensure?`, options:['Alignment with agency objectives, oversight, and risk accountability','No documentation of decisions','Uncontrolled procurement by every team','Complete vendor control of all policy'], answer:0, explanation:'Governance aligns ICT with mission and establishes accountability.' },
+  { category:'Cybersecurity', prompt:i=>`In cyber awareness case ${i}, what is the safest response?`, options:['Verify suspicious activity before acting and follow approved controls','Open every link quickly','Reuse one password on all systems','Disable protective updates'], answer:0, explanation:'Security awareness starts with verification and disciplined control use.' },
+  { category:'ICT Support', prompt:i=>`In ICT support incident ${i}, what should the support team do first?`, options:['Log the issue, gather facts, and perform approved first-line troubleshooting','Replace equipment immediately without diagnosis','Ignore the user report','Delete the user account'], answer:0, explanation:'Structured support starts with logging and diagnosis.' },
+  { category:'ICT Operations', prompt:i=>`Operational question ${i}: which practice best supports reliable ICT services?`, options:['Routine maintenance, updates, monitoring, and documented procedures','Never patch systems','Allow unrestricted admin rights','Skip post-install checks'], answer:0, explanation:'Operational discipline supports reliability and security.' },
+  { category:'Data Protection', prompt:i=>`For data protection case ${i}, which approach is strongest?`, options:['Use backup, controlled access, and sensitivity-based handling','Keep only one copy on a laptop','Share confidential data publicly','Avoid recovery planning'], answer:0, explanation:'Data protection combines confidentiality, integrity, and recoverability.' },
+  { category:'System Implementation', prompt:i=>`During implementation step ${i}, which action is best practice?`, options:['Test, train, document, and validate before broad release','Deploy to everyone without checks','Ignore rollback preparation','Skip user communication'], answer:0, explanation:'Structured implementation reduces disruption.' },
+  { category:'ICT Governance & Assets', prompt:i=>`For asset-control item ${i}, which action is most appropriate?`, options:['Maintain current inventory, assignment records, and lifecycle history','Track nothing until an audit happens','Store passwords in the asset register','Move devices without record updates'], answer:0, explanation:'Asset governance depends on complete, current records.' },
+  { category:'Public Sector Systems', prompt:i=>`In public-sector platform support case ${i}, what principle matters most?`, options:['Documented authorization, role-based access, continuity, and auditability','Shared accounts for speed','Unapproved production changes','Ignoring formal procedures'], answer:0, explanation:'Public-sector systems require controlled, auditable administration.' }
 ];
 
-for (let i = 51; i <= 100; i++) {
-  const t = templates[(i - 51) % templates.length];
-  generatedQuestions.push(makeQuestion(i, t.category, t.prompt(i), t.options, t.answer, t.explanation));
+const questions = [...seedQuestions];
+for (let i = 11; i <= 100; i++) {
+  const t = templates[(i - 11) % templates.length];
+  questions.push(makeQuestion(i, t.category, t.prompt(i), t.options, t.answer, t.explanation));
 }
 
-const questions = [...blueprintQuestions, ...generatedQuestions].slice(0, 100);
-
-const state = {
-  candidate: null,
-  answers: {},
-  submitted: false,
-  filter: 'All',
-  examStarted: false,
-  examEnded: false,
-  remainingSeconds: EXAM_DURATION_SECONDS,
-  timerInterval: null,
-  fiveMinuteWarningShown: false,
-  warnings: 0,
-  autoSubmittedReason: '',
-  startedAt: null,
-  submittedAt: null,
-};
+const state = { candidate:null, answers:{}, submitted:false, filter:'All', examStarted:false, remainingSeconds:EXAM_DURATION_SECONDS, timerInterval:null, fiveMinuteWarningShown:false, warnings:0, autoSubmittedReason:'', startedAt:null, submittedAt:null };
 
 const els = {
-  candidateName: document.getElementById('candidateName'),
-  candidateEmail: document.getElementById('candidateEmail'),
-  candidateId: document.getElementById('candidateId'),
-  candidateDept: document.getElementById('candidateDept'),
-  candidateOrg: document.getElementById('candidateOrg'),
-  loginError: document.getElementById('loginError'),
-  beginBtn: document.getElementById('beginBtn'),
-  loginCard: document.getElementById('loginCard'),
-  examCard: document.getElementById('examCard'),
-  preExamLocked: document.getElementById('preExamLocked'),
-  candidateSummary: document.getElementById('candidateSummary'),
-  totalCount: document.getElementById('totalCount'),
-  answeredCount: document.getElementById('answeredCount'),
-  unansweredCount: document.getElementById('unansweredCount'),
-  warningCount: document.getElementById('warningCount'),
-  timerDisplay: document.getElementById('timerDisplay'),
-  timerNote: document.getElementById('timerNote'),
-  categoryFilter: document.getElementById('categoryFilter'),
-  questions: document.getElementById('questions'),
-  antiCheatNotice: document.getElementById('antiCheatNotice'),
-  submitBtn: document.getElementById('submitBtn'),
-  resetBtn: document.getElementById('resetBtn'),
-  firstUnansweredBtn: document.getElementById('firstUnansweredBtn'),
-  saveProgressBtn: document.getElementById('saveProgressBtn'),
-  summaryPanel: document.getElementById('summaryPanel'),
-  scoreLine: document.getElementById('scoreLine'),
-  scoreText: document.getElementById('scoreText'),
-  categoryBreakdown: document.getElementById('categoryBreakdown'),
-  attemptMeta: document.getElementById('attemptMeta'),
-  toggleHistoryBtn: document.getElementById('toggleHistoryBtn'),
-  exportCsvBtn: document.getElementById('exportCsvBtn'),
-  clearHistoryBtn: document.getElementById('clearHistoryBtn'),
-  historyWrap: document.getElementById('historyWrap'),
-  historyContent: document.getElementById('historyContent'),
+  candidateName: document.getElementById('candidateName'), candidateEmail: document.getElementById('candidateEmail'), candidateId: document.getElementById('candidateId'), candidateDept: document.getElementById('candidateDept'), candidateOrg: document.getElementById('candidateOrg'),
+  loginError: document.getElementById('loginError'), beginBtn: document.getElementById('beginBtn'), examCard: document.getElementById('examCard'), preExamLocked: document.getElementById('preExamLocked'), candidateSummary: document.getElementById('candidateSummary'), totalCount: document.getElementById('totalCount'), answeredCount: document.getElementById('answeredCount'), unansweredCount: document.getElementById('unansweredCount'), warningCount: document.getElementById('warningCount'), timerDisplay: document.getElementById('timerDisplay'), categoryFilter: document.getElementById('categoryFilter'), questions: document.getElementById('questions'), antiCheatNotice: document.getElementById('antiCheatNotice'), submitBtn: document.getElementById('submitBtn'), resetBtn: document.getElementById('resetBtn'), firstUnansweredBtn: document.getElementById('firstUnansweredBtn'), saveProgressBtn: document.getElementById('saveProgressBtn'), summaryPanel: document.getElementById('summaryPanel'), scoreLine: document.getElementById('scoreLine'), scoreText: document.getElementById('scoreText'), categoryBreakdown: document.getElementById('categoryBreakdown'), attemptMeta: document.getElementById('attemptMeta'), cloudSaveStatus: document.getElementById('cloudSaveStatus'), firebaseStatus: document.getElementById('firebaseStatus'), toggleHistoryBtn: document.getElementById('toggleHistoryBtn'), exportCsvBtn: document.getElementById('exportCsvBtn'), clearHistoryBtn: document.getElementById('clearHistoryBtn'), historyWrap: document.getElementById('historyWrap'), historyContent: document.getElementById('historyContent')
 };
 
-function escapeHtml(s) {
-  return String(s)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;');
-}
+function escapeHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;'); }
+function formatTime(totalSeconds) { const m = Math.floor(totalSeconds/60); const s = totalSeconds%60; return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`; }
 
-function formatTime(totalSeconds) {
-  const minutes = Math.floor(totalSeconds / 60);
-  const seconds = totalSeconds % 60;
-  return `${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`;
+function initFirebaseBanner() {
+  if (firebaseReady) {
+    els.firebaseStatus.textContent = 'Firebase status: connected. New completed attempts will be sent to Firestore.';
+    els.firebaseStatus.className = 'notice good';
+  } else {
+    els.firebaseStatus.textContent = 'Firebase status: not connected yet. Update the config values in the code before deployment.';
+    els.firebaseStatus.className = 'notice info';
+  }
 }
 
 function initCategories() {
-  const unique = [...new Set(questions.map(q => q.category))].sort();
-  unique.forEach(cat => {
+  [...new Set(questions.map(q => q.category))].sort().forEach(cat => {
     const opt = document.createElement('option');
-    opt.value = cat;
-    opt.textContent = cat;
-    els.categoryFilter.appendChild(opt);
+    opt.value = cat; opt.textContent = cat; els.categoryFilter.appendChild(opt);
   });
 }
 
 function renderQuestions() {
   const visible = questions.filter(q => state.filter === 'All' || q.category === state.filter);
   els.questions.innerHTML = visible.map(q => {
-    const idx = q.id - 1;
-    const chosen = state.answers[idx];
-    const isCorrect = chosen === q.answer;
-    const isSubmitted = state.submitted;
-    const reviewClass = !isSubmitted ? '' : (isCorrect ? 'review correct' : 'review incorrect');
-    const selectedText = chosen !== undefined ? q.options[chosen] : 'No answer selected';
-    return `
-      <div class="card question-card" id="q-${idx}">
-        <div class="head">
-          <div>
-            <h3>Question ${q.id}</h3>
-            <p>${escapeHtml(q.prompt)}</p>
-          </div>
-          <div class="badge">${escapeHtml(q.category)}</div>
-        </div>
-        <div class="options">
-          ${q.options.map((opt, optIdx) => `
-            <label class="opt">
-              <input type="radio" name="q_${idx}" value="${optIdx}" ${chosen === optIdx ? 'checked' : ''} ${(!state.examStarted || state.submitted) ? 'disabled' : ''} />
-              <span><strong>${String.fromCharCode(65 + optIdx)}.</strong> ${escapeHtml(opt)}</span>
-            </label>
-          `).join('')}
-        </div>
-        <div class="${reviewClass}">
-          <div><strong>${isCorrect ? 'Correct' : 'Incorrect'}</strong></div>
-          <div>Your answer: ${escapeHtml(selectedText)}</div>
-          <div>Correct answer: ${String.fromCharCode(65 + q.answer)}. ${escapeHtml(q.options[q.answer])}</div>
-          <div class="small" style="margin-top:6px;">${escapeHtml(q.explanation)}</div>
-        </div>
-      </div>
-    `;
+    const idx = q.id - 1; const chosen = state.answers[idx]; const isCorrect = chosen === q.answer; const reviewClass = !state.submitted ? '' : (isCorrect ? 'review correct' : 'review incorrect'); const selectedText = chosen !== undefined ? q.options[chosen] : 'No answer selected';
+    return `<div class="card question-card" id="q-${idx}"><div class="head"><div><h3>Question ${q.id}</h3><p>${escapeHtml(q.prompt)}</p></div><div class="badge">${escapeHtml(q.category)}</div></div><div class="options">${q.options.map((opt, optIdx) => `<label class="opt"><input type="radio" name="q_${idx}" value="${optIdx}" ${chosen===optIdx?'checked':''} ${(!state.examStarted || state.submitted)?'disabled':''} /><span><strong>${String.fromCharCode(65+optIdx)}.</strong> ${escapeHtml(opt)}</span></label>`).join('')}</div><div class="${reviewClass}"><div><strong>${isCorrect?'Correct':'Incorrect'}</strong></div><div>Your answer: ${escapeHtml(selectedText)}</div><div>Correct answer: ${String.fromCharCode(65 + q.answer)}. ${escapeHtml(q.options[q.answer])}</div><div class="small" style="margin-top:6px;">${escapeHtml(q.explanation)}</div></div></div>`;
   }).join('');
 
   if (state.examStarted && !state.submitted) {
     els.questions.querySelectorAll('input[type="radio"]').forEach(radio => {
       radio.addEventListener('change', e => {
-        const [_, rawIdx] = e.target.name.split('_');
-        const idx = Number(rawIdx);
+        const idx = Number(e.target.name.split('_')[1]);
         state.answers[idx] = Number(e.target.value);
         updateStats();
         persistDraft();
@@ -561,77 +319,52 @@ function updateStats() {
 
 function updateTimerDisplay() {
   els.timerDisplay.textContent = formatTime(state.remainingSeconds);
-  els.timerDisplay.classList.remove('warning', 'danger');
+  els.timerDisplay.classList.remove('warning','danger');
   if (state.remainingSeconds <= 300) els.timerDisplay.classList.add('warning');
   if (state.remainingSeconds <= 60) els.timerDisplay.classList.add('danger');
 }
 
 function setExamVisibility() {
-  if (state.examStarted) {
-    els.examCard.classList.remove('hidden');
-    els.preExamLocked.classList.add('hidden');
-  } else {
-    els.examCard.classList.add('hidden');
-    els.preExamLocked.classList.remove('hidden');
-  }
+  if (state.examStarted) { els.examCard.classList.remove('hidden'); els.preExamLocked.classList.add('hidden'); }
+  else { els.examCard.classList.add('hidden'); els.preExamLocked.classList.remove('hidden'); }
 }
 
 function validateLogin() {
-  const name = els.candidateName.value.trim();
-  const email = els.candidateEmail.value.trim();
-  const candidateId = els.candidateId.value.trim();
+  const name = els.candidateName.value.trim(); const email = els.candidateEmail.value.trim(); const candidateId = els.candidateId.value.trim();
   if (!name || !email || !candidateId) {
     els.loginError.textContent = 'Please enter Full Name, Email, and Candidate ID before beginning the exam.';
     els.loginError.classList.remove('hidden');
     return null;
   }
   els.loginError.classList.add('hidden');
-  return {
-    name,
-    email,
-    candidateId,
-    department: els.candidateDept.value.trim(),
-    organization: els.candidateOrg.value.trim(),
-  };
+  return { name, email, candidateId, department: els.candidateDept.value.trim(), organization: els.candidateOrg.value.trim() };
 }
 
 async function requestFullscreenSafe() {
-  const root = document.documentElement;
+  try { if (document.documentElement.requestFullscreen && !document.fullscreenElement) await document.documentElement.requestFullscreen(); } catch (e) {}
+}
+
+function persistDraft() {
+  const draft = { candidate: state.candidate, answers: state.answers, remainingSeconds: state.remainingSeconds, warnings: state.warnings, filter: state.filter, startedAt: state.startedAt, examStarted: state.examStarted, submitted: state.submitted };
+  localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+}
+function clearDraft() { localStorage.removeItem(DRAFT_KEY); }
+function persistLocalAttempt(attempt) { const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); existing.unshift(attempt); localStorage.setItem(STORAGE_KEY, JSON.stringify(existing.slice(0,100))); }
+
+async function persistCloudAttempt(attempt) {
+  if (!firebaseReady || !db) return { ok:false, reason:'Firebase not configured' };
   try {
-    if (root.requestFullscreen && !document.fullscreenElement) {
-      await root.requestFullscreen();
-    }
-  } catch (e) {}
+    await addDoc(collection(db, 'exam_attempts'), { ...attempt, createdAt: serverTimestamp() });
+    return { ok:true };
+  } catch (error) {
+    console.error('Cloud save failed:', error);
+    return { ok:false, reason:error.message || 'Unknown Firestore error' };
+  }
 }
 
-function startTimer() {
-  stopTimer();
-  state.timerInterval = setInterval(() => {
-    state.remainingSeconds -= 1;
-    if (state.remainingSeconds <= 300 && !state.fiveMinuteWarningShown) {
-      state.fiveMinuteWarningShown = true;
-      alert('You have 5 minutes remaining.');
-    }
-    if (state.remainingSeconds <= 0) {
-      state.remainingSeconds = 0;
-      updateTimerDisplay();
-      alert('Time is up. Your exam will now be submitted automatically.');
-      autoSubmit('Auto-submitted when timer reached 00:00');
-      return;
-    }
-    updateTimerDisplay();
-    persistDraft();
-  }, 1000);
-}
-
-function stopTimer() {
-  if (state.timerInterval) clearInterval(state.timerInterval);
-  state.timerInterval = null;
-}
-
-function showAntiCheat(message, bad = true) {
+function showAntiCheat(message, type='bad') {
   els.antiCheatNotice.textContent = message;
-  els.antiCheatNotice.className = 'notice' + (bad ? ' bad' : ' good');
+  els.antiCheatNotice.className = `notice ${type}`;
   els.antiCheatNotice.classList.remove('hidden');
 }
 
@@ -641,168 +374,66 @@ function registerWarning(reason) {
   updateStats();
   showAntiCheat(`Warning ${state.warnings}/${MAX_WARNINGS}: ${reason}`);
   persistDraft();
-  if (state.warnings >= MAX_WARNINGS) {
-    autoSubmit(`Auto-submitted after ${MAX_WARNINGS} anti-cheat warnings`);
-  }
+  if (state.warnings >= MAX_WARNINGS) autoSubmit(`Auto-submitted after ${MAX_WARNINGS} anti-cheat warnings`);
 }
 
-function autoSubmit(reason) {
-  state.autoSubmittedReason = reason;
-  gradeQuiz(true);
+function stopTimer() { if (state.timerInterval) clearInterval(state.timerInterval); state.timerInterval = null; }
+function startTimer() {
+  stopTimer();
+  state.timerInterval = setInterval(() => {
+    state.remainingSeconds -= 1;
+    if (state.remainingSeconds <= 300 && !state.fiveMinuteWarningShown) { state.fiveMinuteWarningShown = true; alert('You have 5 minutes remaining.'); }
+    if (state.remainingSeconds <= 0) { state.remainingSeconds = 0; updateTimerDisplay(); alert('Time is up. Your exam will now be submitted automatically.'); autoSubmit('Auto-submitted when timer reached 00:00'); return; }
+    updateTimerDisplay();
+    persistDraft();
+  }, 1000);
 }
 
 function startExam() {
-  const candidate = validateLogin();
-  if (!candidate) return;
-
-  state.candidate = candidate;
-  state.examStarted = true;
-  state.submitted = false;
-  state.answers = {};
-  state.remainingSeconds = EXAM_DURATION_SECONDS;
-  state.fiveMinuteWarningShown = false;
-  state.warnings = 0;
-  state.autoSubmittedReason = '';
-  state.startedAt = new Date().toISOString();
-  state.submittedAt = null;
-
+  const candidate = validateLogin(); if (!candidate) return;
+  state.candidate = candidate; state.examStarted = true; state.submitted = false; state.answers = {}; state.remainingSeconds = EXAM_DURATION_SECONDS; state.fiveMinuteWarningShown = false; state.warnings = 0; state.autoSubmittedReason = ''; state.startedAt = new Date().toISOString(); state.submittedAt = null;
   els.candidateSummary.innerHTML = `<strong>${escapeHtml(candidate.name)}</strong><br><span class="small">${escapeHtml(candidate.email)} · ${escapeHtml(candidate.candidateId)}</span>`;
-  els.summaryPanel.style.display = 'none';
-  els.antiCheatNotice.classList.add('hidden');
-  setExamVisibility();
-  updateTimerDisplay();
-  updateStats();
-  renderQuestions();
-  persistDraft();
-  requestFullscreenSafe();
-  startTimer();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  els.summaryPanel.style.display = 'none'; els.cloudSaveStatus.classList.add('hidden'); els.antiCheatNotice.classList.add('hidden'); setExamVisibility(); updateTimerDisplay(); updateStats(); renderQuestions(); persistDraft(); requestFullscreenSafe(); startTimer(); window.scrollTo({top:0, behavior:'smooth'});
 }
 
-function gradeQuiz(auto = false) {
+function autoSubmit(reason) { state.autoSubmittedReason = reason; gradeQuiz(true); }
+
+async function gradeQuiz(auto=false) {
   if (!state.examStarted || state.submitted) return;
-  stopTimer();
-  state.submitted = true;
-  state.submittedAt = new Date().toISOString();
-
-  let correct = 0;
-  const perCat = {};
-  questions.forEach((q, idx) => {
-    if (!perCat[q.category]) perCat[q.category] = { total: 0, correct: 0 };
-    perCat[q.category].total += 1;
-    if (state.answers[idx] === q.answer) {
-      correct += 1;
-      perCat[q.category].correct += 1;
-    }
-  });
-
-  const pct = Math.round((correct / questions.length) * 100);
-  els.scoreLine.textContent = `${correct}/${questions.length} (${pct}%)`;
-  els.scoreLine.className = 'bigscore ' + (pct >= 70 ? 'good' : pct >= 50 ? 'warn' : 'bad');
-  let text = pct >= 70 ? 'Strong performance.' : pct >= 50 ? 'Fair performance. Review the weak areas below.' : 'Needs improvement. Focus on the weak areas below.';
-  if (auto && state.autoSubmittedReason) text += ` ${state.autoSubmittedReason}.`;
-  els.scoreText.textContent = text;
-
-  const entries = Object.entries(perCat).sort((a,b) => a[0].localeCompare(b[0]));
-  els.categoryBreakdown.innerHTML = '<h3>Category Breakdown</h3>' + entries.map(([cat, val]) => {
-    const cp = Math.round((val.correct / val.total) * 100);
-    const cls = cp >= 70 ? 'good' : cp >= 50 ? 'warn' : 'bad';
-    return `<p><strong>${escapeHtml(cat)}</strong>: <span class="${cls}">${val.correct}/${val.total} (${cp}%)</span></p>`;
-  }).join('');
-
-  const durationUsed = EXAM_DURATION_SECONDS - state.remainingSeconds;
+  stopTimer(); state.submitted = true; state.submittedAt = new Date().toISOString();
+  let correct = 0; const perCat = {};
+  questions.forEach((q, idx) => { if (!perCat[q.category]) perCat[q.category] = { total:0, correct:0 }; perCat[q.category].total += 1; if (state.answers[idx] === q.answer) { correct += 1; perCat[q.category].correct += 1; } });
+  const pct = Math.round((correct / questions.length) * 100); const durationUsed = EXAM_DURATION_SECONDS - state.remainingSeconds;
+  const attempt = { name: state.candidate.name, email: state.candidate.email, candidateId: state.candidate.candidateId, department: state.candidate.department, organization: state.candidate.organization, score: correct, total: questions.length, percent: pct, warnings: state.warnings, startedAt: state.startedAt, submittedAt: state.submittedAt, timeUsed: durationUsed, autoReason: state.autoSubmittedReason || '' };
+  els.scoreLine.textContent = `${correct}/${questions.length} (${pct}%)`; els.scoreLine.className = 'bigscore ' + (pct >= 70 ? 'good' : pct >= 50 ? 'warn' : 'bad');
+  let text = pct >= 70 ? 'Strong performance.' : pct >= 50 ? 'Fair performance. Review the weak areas below.' : 'Needs improvement. Focus on the weak areas below.'; if (auto && state.autoSubmittedReason) text += ` ${state.autoSubmittedReason}.`; els.scoreText.textContent = text;
+  els.categoryBreakdown.innerHTML = '<h3>Category Breakdown</h3>' + Object.entries(perCat).sort((a,b)=>a[0].localeCompare(b[0])).map(([cat,val]) => { const cp = Math.round((val.correct/val.total)*100); const cls = cp >= 70 ? 'good' : cp >= 50 ? 'warn' : 'bad'; return `<p><strong>${escapeHtml(cat)}</strong>: <span class="${cls}">${val.correct}/${val.total} (${cp}%)</span></p>`; }).join('');
   els.attemptMeta.textContent = `Candidate: ${state.candidate.name} | ID: ${state.candidate.candidateId} | Warnings: ${state.warnings} | Time used: ${formatTime(durationUsed)}`;
+  els.summaryPanel.style.display = 'block'; renderQuestions(); persistLocalAttempt(attempt); clearDraft(); renderHistory();
 
-  els.summaryPanel.style.display = 'block';
-  renderQuestions();
-  setExamVisibility();
-  persistAttempt({
-    name: state.candidate.name,
-    email: state.candidate.email,
-    candidateId: state.candidate.candidateId,
-    department: state.candidate.department,
-    organization: state.candidate.organization,
-    score: correct,
-    total: questions.length,
-    percent: pct,
-    warnings: state.warnings,
-    startedAt: state.startedAt,
-    submittedAt: state.submittedAt,
-    timeUsed: durationUsed,
-    autoReason: state.autoSubmittedReason || ''
-  });
-  clearDraft();
-  renderHistory();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function persistAttempt(attempt) {
-  const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-  existing.unshift(attempt);
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(existing.slice(0, 100)));
-}
-
-function persistDraft() {
-  const draft = {
-    candidate: state.candidate,
-    answers: state.answers,
-    remainingSeconds: state.remainingSeconds,
-    warnings: state.warnings,
-    filter: state.filter,
-    startedAt: state.startedAt,
-    examStarted: state.examStarted,
-    submitted: state.submitted
-  };
-  localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
-}
-
-function clearDraft() {
-  localStorage.removeItem(DRAFT_KEY);
+  const cloudResult = await persistCloudAttempt(attempt);
+  els.cloudSaveStatus.classList.remove('hidden');
+  if (cloudResult.ok) {
+    els.cloudSaveStatus.className = 'notice good';
+    els.cloudSaveStatus.textContent = 'Online save successful. This attempt has been sent to Firestore.';
+  } else {
+    els.cloudSaveStatus.className = 'notice info';
+    els.cloudSaveStatus.textContent = `Online save not completed. Local browser save still worked. ${cloudResult.reason ? 'Reason: ' + cloudResult.reason : ''}`;
+  }
+  window.scrollTo({ top:0, behavior:'smooth' });
 }
 
 function resetAttempt() {
-  if (state.examStarted && !state.submitted) {
-    const okay = confirm('This will clear the current attempt. Continue?');
-    if (!okay) return;
-  }
-  stopTimer();
-  clearDraft();
-  state.candidate = null;
-  state.answers = {};
-  state.submitted = false;
-  state.filter = 'All';
-  state.examStarted = false;
-  state.examEnded = false;
-  state.remainingSeconds = EXAM_DURATION_SECONDS;
-  state.fiveMinuteWarningShown = false;
-  state.warnings = 0;
-  state.autoSubmittedReason = '';
-  state.startedAt = null;
-  state.submittedAt = null;
-  els.categoryFilter.value = 'All';
-  els.summaryPanel.style.display = 'none';
-  els.antiCheatNotice.classList.add('hidden');
-  els.timerNote.textContent = 'The exam is in progress.';
-  updateTimerDisplay();
-  setExamVisibility();
-  renderQuestions();
-  updateStats();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (state.examStarted && !state.submitted && !confirm('This will clear the current attempt. Continue?')) return;
+  stopTimer(); clearDraft(); state.candidate = null; state.answers = {}; state.submitted = false; state.filter = 'All'; state.examStarted = false; state.remainingSeconds = EXAM_DURATION_SECONDS; state.fiveMinuteWarningShown = false; state.warnings = 0; state.autoSubmittedReason = ''; state.startedAt = null; state.submittedAt = null; els.categoryFilter.value = 'All'; els.summaryPanel.style.display = 'none'; els.cloudSaveStatus.classList.add('hidden'); els.antiCheatNotice.classList.add('hidden'); updateTimerDisplay(); setExamVisibility(); renderQuestions(); updateStats(); window.scrollTo({ top:0, behavior:'smooth' });
 }
 
 function jumpToFirstUnanswered() {
-  for (let i = 0; i < questions.length; i++) {
+  for (let i=0; i<questions.length; i++) {
     if (state.answers[i] === undefined) {
       const targetQuestion = questions[i];
-      if (state.filter !== 'All' && state.filter !== targetQuestion.category) {
-        state.filter = targetQuestion.category;
-        els.categoryFilter.value = state.filter;
-        renderQuestions();
-      }
-      setTimeout(() => {
-        const el = document.getElementById(`q-${i}`);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }, 20);
+      if (state.filter !== 'All' && state.filter !== targetQuestion.category) { state.filter = targetQuestion.category; els.categoryFilter.value = state.filter; renderQuestions(); }
+      setTimeout(() => { const el = document.getElementById(`q-${i}`); if (el) el.scrollIntoView({ behavior:'smooth', block:'center' }); }, 20);
       return;
     }
   }
@@ -811,152 +442,43 @@ function jumpToFirstUnanswered() {
 
 function renderHistory() {
   const attempts = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-  if (!attempts.length) {
-    els.historyContent.innerHTML = '<div class="small">No records yet.</div>';
-    return;
-  }
-  els.historyContent.innerHTML = `
-    <table class="history-table">
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Candidate ID</th>
-          <th>Score</th>
-          <th>Warnings</th>
-          <th>Submitted</th>
-        </tr>
-      </thead>
-      <tbody>
-        ${attempts.map(a => `
-          <tr>
-            <td>${escapeHtml(a.name)}<div class="small">${escapeHtml(a.email || '')}</div></td>
-            <td>${escapeHtml(a.candidateId || '')}</td>
-            <td>${a.score}/${a.total} (${a.percent}%)</td>
-            <td>${a.warnings}</td>
-            <td>${new Date(a.submittedAt).toLocaleString()}</td>
-          </tr>
-        `).join('')}
-      </tbody>
-    </table>
-  `;
+  if (!attempts.length) { els.historyContent.innerHTML = '<div class="small">No records yet.</div>'; return; }
+  els.historyContent.innerHTML = `<table class="history-table"><thead><tr><th>Name</th><th>Candidate ID</th><th>Score</th><th>Warnings</th><th>Submitted</th></tr></thead><tbody>${attempts.map(a => `<tr><td>${escapeHtml(a.name)}<div class="small">${escapeHtml(a.email || '')}</div></td><td>${escapeHtml(a.candidateId || '')}</td><td>${a.score}/${a.total} (${a.percent}%)</td><td>${a.warnings}</td><td>${new Date(a.submittedAt).toLocaleString()}</td></tr>`).join('')}</tbody></table>`;
 }
 
 function exportHistoryCsv() {
-  const attempts = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-  if (!attempts.length) {
-    alert('No records available to export.');
-    return;
-  }
+  const attempts = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); if (!attempts.length) { alert('No records available to export.'); return; }
   const headers = ['name','email','candidateId','department','organization','score','total','percent','warnings','startedAt','submittedAt','timeUsed','autoReason'];
-  const rows = [headers.join(',')].concat(attempts.map(a =>
-    headers.map(h => `"${String(a[h] ?? '').replace(/"/g,'""')}"`).join(',')
-  ));
-  const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'exam_attempt_records.csv';
-  a.click();
-  URL.revokeObjectURL(url);
+  const rows = [headers.join(',')].concat(attempts.map(a => headers.map(h => `"${String(a[h] ?? '').replace(/"/g,'""')}"`).join(',')));
+  const blob = new Blob([rows.join('\n')], { type:'text/csv;charset=utf-8;' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'exam_attempt_records.csv'; a.click(); URL.revokeObjectURL(url);
 }
 
 function tryRestoreDraft() {
-  const raw = localStorage.getItem(DRAFT_KEY);
-  if (!raw) return;
+  const raw = localStorage.getItem(DRAFT_KEY); if (!raw) return;
   try {
-    const draft = JSON.parse(raw);
-    if (!draft || !draft.examStarted || draft.submitted) return;
-    const resume = confirm('A saved in-progress attempt was found in this browser. Do you want to restore it?');
-    if (!resume) {
-      clearDraft();
-      return;
-    }
-    state.candidate = draft.candidate;
-    state.answers = draft.answers || {};
-    state.remainingSeconds = draft.remainingSeconds || EXAM_DURATION_SECONDS;
-    state.warnings = draft.warnings || 0;
-    state.filter = draft.filter || 'All';
-    state.examStarted = true;
-    state.submitted = false;
-    state.startedAt = draft.startedAt || new Date().toISOString();
-
-    if (state.candidate) {
-      els.candidateName.value = state.candidate.name || '';
-      els.candidateEmail.value = state.candidate.email || '';
-      els.candidateId.value = state.candidate.candidateId || '';
-      els.candidateDept.value = state.candidate.department || '';
-      els.candidateOrg.value = state.candidate.organization || '';
-      els.candidateSummary.innerHTML = `<strong>${escapeHtml(state.candidate.name || '')}</strong><br><span class="small">${escapeHtml(state.candidate.email || '')} · ${escapeHtml(state.candidate.candidateId || '')}</span>`;
-    }
-    els.categoryFilter.value = state.filter;
-    updateTimerDisplay();
-    updateStats();
-    setExamVisibility();
-    renderQuestions();
-    requestFullscreenSafe();
-
-    state.timerInterval = setInterval(() => {
-      state.remainingSeconds -= 1;
-      if (state.remainingSeconds <= 300 && !state.fiveMinuteWarningShown) {
-        state.fiveMinuteWarningShown = true;
-        alert('You have 5 minutes remaining.');
-      }
-      if (state.remainingSeconds <= 0) {
-        state.remainingSeconds = 0;
-        updateTimerDisplay();
-        alert('Time is up. Your exam will now be submitted automatically.');
-        autoSubmit('Auto-submitted when timer reached 00:00');
-        return;
-      }
-      updateTimerDisplay();
-      persistDraft();
-    }, 1000);
-  } catch (e) {
-    clearDraft();
-  }
+    const draft = JSON.parse(raw); if (!draft || !draft.examStarted || draft.submitted) return;
+    if (!confirm('A saved in-progress attempt was found in this browser. Do you want to restore it?')) { clearDraft(); return; }
+    state.candidate = draft.candidate; state.answers = draft.answers || {}; state.remainingSeconds = draft.remainingSeconds || EXAM_DURATION_SECONDS; state.warnings = draft.warnings || 0; state.filter = draft.filter || 'All'; state.examStarted = true; state.submitted = false; state.startedAt = draft.startedAt || new Date().toISOString();
+    if (state.candidate) { els.candidateName.value = state.candidate.name || ''; els.candidateEmail.value = state.candidate.email || ''; els.candidateId.value = state.candidate.candidateId || ''; els.candidateDept.value = state.candidate.department || ''; els.candidateOrg.value = state.candidate.organization || ''; els.candidateSummary.innerHTML = `<strong>${escapeHtml(state.candidate.name || '')}</strong><br><span class="small">${escapeHtml(state.candidate.email || '')} · ${escapeHtml(state.candidate.candidateId || '')}</span>`; }
+    els.categoryFilter.value = state.filter; updateTimerDisplay(); updateStats(); setExamVisibility(); renderQuestions(); requestFullscreenSafe(); startTimer();
+  } catch (e) { clearDraft(); }
 }
 
 els.beginBtn.addEventListener('click', startExam);
-els.submitBtn.addEventListener('click', () => {
-  const confirmed = confirm('Submit and grade this exam now?');
-  if (confirmed) gradeQuiz(false);
-});
+els.submitBtn.addEventListener('click', () => { if (confirm('Submit and grade this exam now?')) gradeQuiz(false); });
 els.resetBtn.addEventListener('click', resetAttempt);
 els.firstUnansweredBtn.addEventListener('click', jumpToFirstUnanswered);
-els.saveProgressBtn.addEventListener('click', () => {
-  persistDraft();
-  showAntiCheat('Progress saved in this browser.', false);
-});
-els.categoryFilter.addEventListener('change', e => {
-  state.filter = e.target.value;
-  renderQuestions();
-});
-els.toggleHistoryBtn.addEventListener('click', () => {
-  els.historyWrap.classList.toggle('hidden');
-  els.toggleHistoryBtn.textContent = els.historyWrap.classList.contains('hidden') ? 'Show Records' : 'Hide Records';
-});
+els.saveProgressBtn.addEventListener('click', () => { persistDraft(); showAntiCheat('Progress saved in this browser.','good'); });
+els.categoryFilter.addEventListener('change', e => { state.filter = e.target.value; renderQuestions(); });
+els.toggleHistoryBtn.addEventListener('click', () => { els.historyWrap.classList.toggle('hidden'); els.toggleHistoryBtn.textContent = els.historyWrap.classList.contains('hidden') ? 'Show Records' : 'Hide Records'; });
 els.exportCsvBtn.addEventListener('click', exportHistoryCsv);
-els.clearHistoryBtn.addEventListener('click', () => {
-  const okay = confirm('Clear all stored attempt records on this browser?');
-  if (!okay) return;
-  localStorage.removeItem(STORAGE_KEY);
-  renderHistory();
-});
+els.clearHistoryBtn.addEventListener('click', () => { if (!confirm('Clear all stored local attempt records on this browser?')) return; localStorage.removeItem(STORAGE_KEY); renderHistory(); });
 
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden) registerWarning('You left the exam tab or switched apps.');
-});
+document.addEventListener('visibilitychange', () => { if (document.hidden) registerWarning('You left the exam tab or switched apps.'); });
+window.addEventListener('blur', () => { if (state.examStarted && !state.submitted) registerWarning('The browser lost focus during the exam.'); });
+document.addEventListener('fullscreenchange', () => { if (state.examStarted && !state.submitted && !document.fullscreenElement) registerWarning('Fullscreen was exited during the exam.'); });
 
-window.addEventListener('blur', () => {
-  if (state.examStarted && !state.submitted) registerWarning('The browser lost focus during the exam.');
-});
-
-document.addEventListener('fullscreenchange', () => {
-  if (state.examStarted && !state.submitted && !document.fullscreenElement) {
-    registerWarning('Fullscreen was exited during the exam.');
-  }
-});
-
+initFirebaseBanner();
 initCategories();
 updateTimerDisplay();
 updateStats();
